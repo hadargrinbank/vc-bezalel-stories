@@ -31,10 +31,10 @@ const state = {
 };
 
 // Text layers, measured from the Figma frame (439 × 783).
-// The design mixes two fonts inside the lines: L = Levit Blended, F = FrankG.
+// The design mixes two fonts inside the lines: L = Levit Blended, F = FrankG Bold.
 const FONTS = {
   L: { family: 'Levit Blended', size: 56.1 / 439, spacing: 0.45 / 56.1 }, // size: × canvas width, spacing: × font size
-  F: { family: 'FrankG',        size: 53.25 / 439, spacing: 0 },
+  F: { family: 'FrankG Bold',   size: 53.25 / 439, spacing: 0 },
 };
 const LINE_PITCH = 53.2 / 439; // baseline to baseline, × canvas width
 // Main text block placement (fixed)

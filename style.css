@@ -15,6 +15,11 @@
   src: url('fonts/frankg-regular.otf') format('opentype');
   font-display: block;
 }
+@font-face {
+  font-family: 'FrankG Bold';
+  src: url('fonts/frankg-bold.otf?v=2') format('opentype');
+  font-display: block;
+}
 
 :root {
   --bg: #141414;
