@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VC Bezalel Stories</title>
+  <meta name="description" content="VC Bezalel Stories: make animated 9:16 story posts with a photo slideshow, pixel blobs and the studio text." />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.11/lib/p5.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="panel">
+      <header class="brand">
+        <h1>VC Bezalel Stories</h1>
+        <p>Animated 9:16 posts</p>
+      </header>
+
+      <!-- 1. Upload -->
+      <section class="group">
+        <h2><span>01</span> Upload files</h2>
+
+        <div class="row-head">
+          <label>Background images <small>(up to 5)</small></label>
+          <button class="link" id="clearBg" type="button">Clear</button>
+        </div>
+        <div class="slots" id="bgSlots"></div>
+        <input type="file" id="bgMulti" accept="image/*" multiple hidden />
+        <button class="btn ghost full" id="bgMultiBtn" type="button">+ Add several at once</button>
+      </section>
+
+      <!-- 2. BG settings -->
+      <section class="group">
+        <h2><span>02</span> Background</h2>
+        <label>Color</label>
+        <div class="swatches" id="bgColor"></div>
+      </section>
+
+      <!-- 3. Blobs -->
+      <section class="group">
+        <h2><span>03</span> Pixel blobs</h2>
+        <label>Color</label>
+        <div class="swatches" id="blobColor"></div>
+        <div class="slider">
+          <label for="blobSpeed">Motion speed <output id="blobSpeedOut"></output></label>
+          <input type="range" id="blobSpeed" min="0" max="0.02" value="0.003" step="0.0001" />
+        </div>
+      </section>
+
+      <!-- 4. Text image -->
+      <section class="group">
+        <h2><span>04</span> Text</h2>
+
+        <div class="fixed-text" dir="rtl">בית הספר לתקשורת<br />חזותית מציג:</div>
+
+        <label>Type</label>
+        <div class="segmented" id="kind" role="radiogroup" dir="rtl">
+          <button type="button" role="radio" aria-checked="true" data-value="סטודיו">סטודיו</button>
+          <button type="button" role="radio" aria-checked="false" data-value="קורס">קורס</button>
+        </div>
+
+        <label for="nameInput" id="nameLabel">Studio name</label>
+        <input class="text-input" type="text" id="nameInput" dir="auto" placeholder="XXXXX" />
+
+        <label for="lecturersInput">Lecturers <small>(after <bdi>״בהנחיית״</bdi>)</small></label>
+        <input class="text-input" type="text" id="lecturersInput" dir="auto" placeholder="xxxxx" />
+
+        <label>Dates <small>(bottom left)</small></label>
+        <div class="date-row">
+          <input class="text-input" type="text" id="hebrewYear" dir="rtl" value="תשפ״ו" aria-label="Hebrew year" />
+          <input class="text-input" type="text" id="years" dir="ltr" value="2025-2026" aria-label="Years" />
+        </div>
+
+        <label>Color</label>
+        <div class="swatches" id="textColor"></div>
+        <label class="check">
+          <input type="checkbox" id="maskText" checked />
+          Show text only inside the blobs
+        </label>
+      </section>
+
+      <!-- 5. Export -->
+      <section class="group">
+        <h2><span>05</span> Export</h2>
+        <div class="btn-row">
+          <button class="btn" id="savePng" type="button">Save PNG <small>1080×1920</small></button>
+          <button class="btn" id="recordBtn" type="button">● Record video</button>
+        </div>
+        <p class="hint" id="recordHint">Records the animation as a video file. Press again to stop and download.</p>
+      </section>
+    </aside>
+
+    <main class="stage" id="stage"></main>
+  </div>
+
+  <script src="sketch.js"></script>
+</body>
+</html>
